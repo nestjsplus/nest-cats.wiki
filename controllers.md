@@ -2,37 +2,107 @@
 
 At this point we've used the Nest CLI to generate what's referred to as the "Typescript Starter" template project.
 
-Assuming you want to follow along step by step, if you followed along with the [First steps chapter of the docs](), you can set that folder aside, and switch over to your cloned copy of _Nest Cats_, and continue editing there. Check out the `controllers-start` branch, and continue at the [following along](#following-along) section on this page to begin coding.
+Assuming you want to follow along step by step, if you followed along with the [First steps chapter of the docs](https://docs.nestjs.com/first-steps), you can set that folder aside, and switch over to your [cloned copy of _nest-cats_](home#clone-the-repo), and continue editing there. Check out the `controllers-start` branch, and continue at the [following along](#following-along) section on this page to begin coding.
 
-If you just want a final version of the project code as of the _end_ of the chapter, check out the `controllers-end` branch, and proceed to the [Upon completion](#upon-completion) section.
+If you just want a final version of the project code as of the _end_ of the chapter, check out the `controllers-end` branch, and proceed to the [upon completion](#upon-completion) section.
 
 #### Following along
 
-As you read [the Controllers chapter of the docs](), feel free to try any of the code samples in the chapter. They generally build on each other. In terms of our _nest cats_ project, what we'll end up with, going into the next chapter, is the routes shown in the [Full resource sample section](https://docs.nestjs.com/controllers#full-resource-sample). That kind of bundles up all of the main concepts of the chapter.
+This is the first chapter you really add any non-boilerplate code. The `controllers-start` branch is just a generic boilerplate project (including a few sample snippets) set up to begin adding custom code.
 
-You can add that code (from [Full resource sample section](https://docs.nestjs.com/controllers#full-resource-sample)) yourself, or skip ahead and simply check out the `controllers-end` branch which will reflect those changes.
+As you read [the Controllers chapter of the docs](https://docs.nestjs.com/controllers), it covers a lot of basics and there are a lot of little "demo" code snippets. Feel free to try any of the code samples from the _Controllers_ chapter on this `controllers-start` branch. They loosely build on each other, however, we'll end up replacing them with the complete code sample in the [Full resource sample section](https://docs.nestjs.com/controllers#full-resource-sample) near the end of the chapter to stay on track with our mainline _nest-cats_ app.
 
-Either way, continue with [Upon completion](#upon-completion) on this page now.
+In terms of "live coding" our _nest-cats_ project, completing the _Controllers_ chapter requires just two "chunks" of code from the chapter. Note that the code from the docs chapter _implies_ a folder structure, so let's make that _explicit_ before adding code; then you can continue with the steps below.
+
+First, create a folder called `cats` under `src`.
+
+Now, add code as follows, (or, as always, just skip ahead and simply check out the `controllers-end` branch which will reflect those changes).
+
+1. Create a file called `src/cats/cats.controller.ts` and add the routes shown in the [Full resource sample section](https://docs.nestjs.com/controllers#full-resource-sample). That code snippet kind of bundles up all of the main concepts of the _Controllers_ chapter.
+
+2. Create a set of **DTO** objects as described in the [Request payloads section of the docs](https://docs.nestjs.com/controllers#request-payloads). The routes from the previous step (from the [Full resource sample section](https://docs.nestjs.com/controllers#full-resource-sample)) actually require 3 DTOs, which aren't fully defined in the docs. To complete this step, you should do the following:
+   1. Create a folder called `dto` in `src/cats`.
+   2. Add the following 4 files to that folder:
+
+```typescript
+// create-cat.dto.ts
+export class CreateCatDto {
+  readonly name: string;
+  readonly age: number;
+  readonly breed: string;
+}
+```
+
+```typescript
+// list-all-entities.ts
+export class ListAllEntities {
+  limit: number;
+}
+```
+
+```typescript
+// update-cat.dto.ts
+export class UpdateCatDto {
+  readonly name: string;
+  readonly age: number;
+  readonly breed: string;
+}
+```
+
+```typescript
+// index.ts
+export * from './create-cat.dto';
+export * from './update-cat.dto';
+export * from './list-all-entities';
+```
+
+Finally, add the `CatsController` to the `src/app.module.ts` file. It should look like this:
+
+```typescript
+import { Module } from '@nestjs/common';
+import { AppController } from './app.controller';
+import { AppService } from './app.service';
+import { CatsController } from './cats/cats.controller';
+
+@Module({
+  imports: [],
+  controllers: [AppController, CatsController],
+  providers: [AppService],
+})
+export class AppModule {}
+```
 
 #### Upon completion
+
+If you've live-coded the chapter as described above, congrats! Proceed with the test routes below. Alternatively, you may want to just check out the `controllers-end` branch to run these tests.
 
 ##### HTTPie test routes
 
 Paste these on the command line to test the routes created in this chapter.
 
-`http POST :3000/cats`
+_Create a cat_
+
+`http POST :3000/cats name=Fred age:=3 breed='Alley Cat'`
+
+_Get cats, with limit_
 
 `http GET :3000/cats?limit=10`
 
+_Get the #1 cat_
+
 `http GET :3000/cats/1`
 
+_Update the #1 cat_
+
 `http PUT :3000/cats/1`
+
+_Delete the #1 cat_
 
 `http DELETE :3000/cats/1`
 
 #### Controller Chapter Appendix
 
-Some chapters will have an appendix to cover little "code branches" that are part of the official docs, but that diverge from the main codeline of _Nest Cats_. We may also, from time to time, cover a few topics in a bit more depth than they're covered in the main docs.
+As mentioned, some chapters will have an appendix to cover little "code branches" that are part of the official docs, but that diverge from the main codeline of _nest-cats_. We may also, from time to time, cover a few topics in a bit more depth than they're covered in the main docs.
 
 Checkout branch `controllers-end-appendix` to have your code ready to follow along with this appendix.
 
@@ -52,6 +122,18 @@ The _Controllers chapter_ described customizing the HTTP status code. The `contr
 
 `http POST :3000/cats/2`
 
+Note the HTTP response code (200 OK):
+
+> HTTP/1.1 200 OK
+> Connection: keep-alive
+> Content-Length: 26
+> Content-Type: text/html; charset=utf-8
+> Date: Tue, 27 Aug 2019 17:42:19 GMT
+> ETag: W/"1a-2akZlhd5h5eyBoEmpkMg7vz8ALY"
+> X-Powered-By: Express
+> \
+> This action adds a new cat
+
 #### HTTP Headers
 
 The _Controllers chapter_ described customizing HTTP Headers. This branch has such a route in `src/cats.controller.ts`. Test the route with the request below. You can also try setting other arbitrary headers by modifying the `@Header()` decorator, for example:
@@ -60,6 +142,19 @@ The _Controllers chapter_ described customizing HTTP Headers. This branch has su
 ##### HTTPie route for http headers route
 
 `http POST :3000/cats/3`
+
+Note the `Cache-Control` header in the response:
+
+> HTTP/1.1 201 Created
+> Cache-Control: none
+> Connection: keep-alive
+> Content-Length: 26
+> Content-Type: text/html; charset=utf-8
+> Date: Tue, 27 Aug 2019 17:44:26 GMT
+> ETag: W/"1a-2akZlhd5h5eyBoEmpkMg7vz8ALY"
+> X-Powered-By: Express
+> \
+> This action adds a new cat
 
 #### Route Order
 
@@ -84,6 +179,7 @@ The _Controllers chapter_ discusses use of the `@Param()` decorator. There are t
 #### Library-specific approach
 
 The _Controllers chapter_ points out the differences between **standard** and **library-specific** responses. This branch has examples of these in `src/cats.controller.ts`.
+
 `POST /cats/exp` runs the Express-specific version of `POST /cats`.
 `GET /cats/exp` runs the Express-specific version of (a route similar to) `GET /cats`.
 
@@ -98,7 +194,7 @@ The _Controllers chapter_ points out the differences between **standard** and **
 
 We'll explore some details of async route handlers and routes returning observables in future chapters. You'll see in upcoming chapters that we begin to prepare for the asynchronous operations that typically happen in the service layer (e.g., database requests, network API calls, etc.) by making our route handlers asynchronous with the `async` keyword. The things to recognize now, even if you're not familiar with promises and async/await, are:
 
-1. Routes that use the `async` keyword, if they return a value, should do so in a promise. In the next chapter, the `findAll()` route is such an example, and it looks like:
+1. Routes that use the `async` keyword, if they return a value, should do so in a promise. In the next chapter, we'll see the `findAll()` route, which is such an example. It looks like:
 
 ```typescript
   @Get()
@@ -144,7 +240,7 @@ You'll notice that this does the following:
 4. imports the generated `DogsController` class into the default app module (`src/app.module.ts`).
 5. sets a route prefix of 'dogs' in the DogsController
 
-Notice also that the controller class name - `DogsController` is made by title casing the name of the component you gave to the CLI ('dogs'), and appending 'Controller'.
+Notice also that the controller class name - `DogsController` is made by converting the name of the component you gave to the CLI (`dogs`) to [Pascal Case](https://en.wiktionary.org/wiki/Pascal_case) (`Dogs`), and appending `Controller`, to result in `DogsController`.
 
 We'll use the CLI in later chapters and see that it can simplify our lives by both generating boilerplate for us, as well as helping promote good file organization principals.
 

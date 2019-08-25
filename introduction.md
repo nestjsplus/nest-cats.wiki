@@ -27,7 +27,7 @@ I see two main use cases:
 
 #### Exercising the app's API
 
-The _Nest Cats_ project is basically a RESTful API Server. Testing it requires us to fire HTTP requests at the app as it listens on some HTTP port. We need a good way to run these requests, and to document them in this guide.
+The _nest-cats_ project is basically a RESTful API Server. Testing it requires us to fire HTTP requests at the app as it listens on some HTTP port. We need a good way to run these requests, and to document them in this guide.
 
 ##### HTTPie Queries
 

@@ -6,7 +6,11 @@ If you just want a final version of the project as of the _end_ of the chapter, 
 
 #### Following along
 
-#### Aspect interceptor section - creating a logging interceptor
+Refer to the comments below, corresponding to chapter sections, to guide you through the code changes for _nest cats_ as you proceed through the docs chapter.
+
+Read through the _Interceptors_ chapter until you get to the _Aspect interception_ section, then return here.
+
+#### Aspect interception section - creating a logging interceptor
 
 When you get to the [Aspect interception section of the docs](https://docs.nestjs.com/interceptors#aspect-interception), go ahead and create the `logging.interceptor.ts` file as described. As usual, we'll first create `src/common/interceptors`, and place the file in that folder. Your folder structure should now look like:
 
@@ -26,16 +30,18 @@ nest-cats
 
 #### Binding interceptors section
 
-Now, go ahead and bind the interceptor to the controller scope as shown at the top of [the docs, here](https://docs.nestjs.com/interceptors#binding-interceptors). Don't forget to import `UseInterceptors` from `@nestjs/common`, and your custom `LoggingInterceptor` from `src/common/interceptors`.
+Now, go ahead and bind the interceptor to the controller scope as shown at the top of [the _Binding interceptors_ section](https://docs.nestjs.com/interceptors#binding-interceptors). Don't forget to import `UseInterceptors` from `@nestjs/common`, and your custom `LoggingInterceptor` from `src/common/interceptors`.
 
 ##### HTTPie requests to test the logging interceptor
 
-Run any of the requests to see the logging interceptor at work:
+Run any of the requests to see the logging interceptor at work (check console output):
 
 _Create a cat_
+
 `http POST :3000/cats name=Fred age:=3 breed='Alley Cat'`
 
 _Query cats_
+
 `http GET :3000/cats`
 
 ##### Response Mapping section
@@ -59,9 +65,11 @@ export class CatsController {
 You can test with the standard create and query requests:
 
 _Create a cat_
+
 `http POST :3000/cats name=Fred age:=3 breed='Alley Cat'`
 
 _Query cats_
+
 `http GET :3000/cats`
 
 Notice that with the _create_ request, you now get an empty JSON object (`{}`) body response (previously, we returned a 201 HTTP response, and an empty body). This is because our interceptor is wrapping _every_ response, after it is created, in a literal object. We might want to modify `TransformInterceptor` to avoid this side-effect (this code change is _not_ shown in the docs):
@@ -90,4 +98,4 @@ We're done. We've tested our interceptors as we went along.
 
 #### What's next
 
-Next up is the [Custom decorators]() chapter.
+Next up is the [Custom decorators](custom-decorators) chapter.

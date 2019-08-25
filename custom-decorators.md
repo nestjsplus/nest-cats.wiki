@@ -1,10 +1,14 @@
 #### Custom decorators chapter
 
-With this chapter, if you want to follow along, check out the `custom-decorators-start` branch and go the [following along](#following-along) section.
+With this chapter, if you want to follow along, check out the `custom-decorators-start` branch and go to the [following along](#following-along) section.
 
-If you just want a final version of the project as of the _end_ of the chapter, check out the `custom-decorators-end` branch, and proceed to the [Upon completion](#upon-completion) section.
+If you just want a final version of the project as of the _end_ of the chapter, check out the `custom-decorators-end` branch, and proceed to the [upon completion](#upon-completion) section.
 
 #### Following along
+
+Refer to the comments below, corresponding to chapter sections, to guide you through the code changes for _nest cats_ as you proceed through the docs chapter.
+
+Read through the _Custom decorators_ chapter until you get to the _Passing data_ section, then return here.
 
 #### Passing data section
 
@@ -14,8 +18,8 @@ As with the roles.guard in the Guards chapter, we can create the custom decorato
 
 #### Upon completion
 
-We're done.  As mentioned, we can't see the results of our custom user decorator yet.
+We're done. As mentioned, we can't see the results of our custom user decorator yet.
 
 #### What's next
 
-Next up is the [Authentication]() chapter.
+Next up is the [Cats Enhancements](cats-enhancements) chapter.

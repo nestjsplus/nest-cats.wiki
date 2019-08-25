@@ -1,18 +1,24 @@
 ### Enhancements to basic Cats app
 
+This chapter doesn't correspond to any official documentation chapter. It provides some additional features and discussion that should help reinforce some of the concepts covered so far.
+
+With this chapter, if you want to follow along, check out the `post-overview-start` branch and go to the [following along](#following-along) section.
+
+If you just want a final version of the project as of the _end_ of the chapter, check out the `post-overview-end` branch, and proceed to the [upon completion](#upon-completion) section.
+
 #### Understanding the Request/Response cycle
 
-While most newcomers to Nest have some familiarity with concepts like Express middleware (in case you don't, see [here for more]()), the concepts of Exception Filters, Pipes, Guards, and Interceptors are probably not familiar unless you come from an Angular background. The easiest way to think of these is that they are features that borrow heavily from programming models like [aspect oriented programming]() and [declarative programming]() that allow you to more naturally express functionality in a declarative fashion. Or, more concretely, they are ways to inject behavior into a normal Express-like request/response cycle at strategic points, and execute custom code at that strategic point.
+While most newcomers to Nest have some familiarity with concepts like Express middleware, the concepts of Exception Filters, Pipes, Guards, and Interceptors may be less familiar (unless, for example, you come from an Angular background). The easiest way to think of these is that they are features that borrow heavily from programming models like [aspect oriented programming](https://en.wikipedia.org/wiki/Aspect-oriented_programming) and [declarative programming](https://en.wikipedia.org/wiki/Declarative_programming) that allow you to more naturally express functionality in a declarative fashion.
 
-One thing that helps reinforce this is to visualize the order in which these various "injection points" (they're called "cut points" in [aspect oriented programming]()) occur in the request/response cycle. To help make that clear, let's add a bit of code that will help show this in the console output.
+Or, put more concretely, they are ways to inject custom code/behavior into a normal Express-like request/response cycle at strategic points.
+
+One thing that helps reinforce this is to visualize the order in which these various "injection points" (they're called "point cuts" in [aspect oriented programming](https://en.wikipedia.org/wiki/Pointcut)) occur in the request/response cycle. To help make that clearer, let's add a bit of "tracing code" that will help show this in the console output.
 
 ##### Tracing output
 
 We're going to build a helper function that will help visualize this. This isn't meant to be production code, so we'll take the shortest, easiest path to get there.
 
 ##### Following along
-
-If you want to follow along, check out the `post-overview-start` branch of the repo. If you just want to see the results, check out the `post-overview-end` branch.
 
 Create a folder `helpers` in `src/common`, and in it, a file `debug-helper.ts`. Place the following code in that file:
 
@@ -80,7 +86,7 @@ export const dbg = (o: any, ...out: any[]) => {
 
 This creates a function `dbg()` which we can use as a drop-in replacement for `console.log()` in our middleware, exception filters, pipes, and guards so that they provide a visual cue of where each executes in the request/response cycle.
 
-Update each of the following files as shown below. We're basically updating or adding `dbg()` in place of `console.log()`:
+The following steps are a bit tedious. We're basically updating or adding `dbg()` in place of `console.log()`. You can either perform these steps as described, or simply check out the `post-overview-end` branch and proceed to the [upon completion](#upon-completion) section below.
 
 `src/common/interceptors/logging.interceptor.ts`:
 
@@ -367,40 +373,53 @@ export class CatsController {
 
 - Also, make sure you're running **your custom validation pipe**, not the built-in one, by ensuring that you import yours, and not the one from `@nestjs/common`.
 
+#### Upon completion
+
+At this point, you can use the tracing code we've just implemented to help visualize the Nest request/response cycle, and how Exception Filters, Pipes, Guards, and Interceptors augment the standard Express processing model.
+
 ##### HTTPie requests to trace the request/response cycle
 
 Run the following requests, which have observations below them:
 
 1. "Normal" create cats.
+
    `http POST :3000/cats name=Fred age:=3 breed='Alley Cat'`
 
    Here's the logging output you should see. Examine it and compare it to the source code to make sure you can understand what you're seeing.
-   <img>
+   <img src="https://user-images.githubusercontent.com/6937031/63808565-19ec0c00-c8d5-11e9-8710-602d080dfdac.png">
 
 2. Create cats with bad data.
+
    `http POST :3000/cats name=Fred age:=3`
 
    Here's the logging output you should see.
-   <img>
+   <img src="https://user-images.githubusercontent.com/6937031/63808594-2cfedc00-c8d5-11e9-91b3-abf2c58c2b26.png">
 
 3. Make a "normal" request for one cat by id.
+
    `http GET :3000/cats/1`
 
    Here's the logging output you should see.
-   <img>
+   <img src="https://user-images.githubusercontent.com/6937031/63808584-27a19180-c8d5-11e9-91de-02c08ee536ca.png">
 
 4. Make an invalid request for one cat by id.
+
    `http GET :3000/cats/abc`
 
    Here's the logging output you should see.
-   <img>
+   <img src="https://user-images.githubusercontent.com/6937031/63808574-22444700-c8d5-11e9-97e3-42a866292c5d.png">
 
 5. Test the unhandled exception
+
    `http GET :3000/cats/kaboom`
 
    Here's the logging output you should see.
-   <img>
+   <img src="https://user-images.githubusercontent.com/6937031/63808572-1eb0c000-c8d5-11e9-8609-cabc7ef2d699.png">
 
-#### Techniques
+#### Fundamentals section of the docs
 
-We're going to skip over the 'Fundamentals' chapter for now, and jump right to Techniques. Specifically, Authentication.
+We're going to skip over the [Fundamentals section of the docs](https://docs.nestjs.com/fundamentals) for now, and jump right to _Techniques_. Specifically, the [Authentication chapter](https://docs.nestjs.com/techniques/authentication).
+
+#### What's next
+
+Next up is the [Authentication](authentication) chapter.

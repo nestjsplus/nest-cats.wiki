@@ -1,14 +1,18 @@
 ### Guards Chapter
 
-With this chapter, if you want to follow along, check out the `guards-start` branch continue to the [following along](#following-along) section.
+With this chapter, if you want to follow along, check out the `guards-start` branch and continue to the [following along](#following-along) section.
 
-If you just want a final version of the project as of the _end_ of the chapter, check out the `guards-end` branch, and proceed to the [Upon completion](#upon-completion) section.
+If you just want a final version of the project as of the _end_ of the chapter, check out the `guards-end` branch, and proceed to the [upon completion](#upon-completion) section.
 
 #### Following along
 
+Refer to the comments below, corresponding to chapter sections, to guide you through the code changes for _nest cats_ as you proceed through the docs chapter.
+
+Read through the _Pipes_ chapter until you get to the _Role-based authentication_ section, then return here.
+
 #### Role-based authentication section
 
-When you get to the [Role-based authentication](https://docs.nestjs.com/guards#role-based-authentication) portion of the docs, go ahead and create the `role.guard.ts` file as described in this section. As before, we'll create a folder in `src/common` for guards. After creating that folder, our project structure should look like:
+When you get to the [Role-based authentication](https://docs.nestjs.com/guards#role-based-authentication) portion of the docs, go ahead and create the `role.guard.ts` file as described in this section. As before, we'll create a new folder in `src/common` for guards. After creating that folder, our project structure should look like:
 
 ```
 nest-cats
@@ -23,16 +27,42 @@ nest-cats
         └───pipes
 ```
 
-Once you've created the `role.guard.ts` file, go ahead and bind the guard **almost** as described [in the docs, here](https://docs.nestjs.com/guards#binding-guards). To make things a little smoother down the road, let's bind the guard to our `POST /cats` end point.
+Once you've created the `role.guard.ts` file, go ahead and bind the guard **almost** as described [in the _Binding guards_ section of the docs](https://docs.nestjs.com/guards#binding-guards). To make things a little smoother down the road, let's bind the guard to a single endpoint - `POST /cats`. Our `POST /cats` endpoint handler in `src/cats/cats.controller.ts` should now look like this:
 
-At this point, the guard we created will fire, but it always returns `true` from the `canActivate()` function, so we won't see any change in behavior. Try creating and querying cats to see this for yourself.
+```typescript
+  @Post()
+  @UseGuards(RolesGuard)
+  @UsePipes(new ValidationPipe({ transform: true }))
+  async create(@Body() createCatDto: CreateCatDto) {
+    this.catsService.create(createCatDto);
+  }
+```
+
+As usual, you'll also need to import `UseGuards` and `RolesGuard`.
+
+At this point, the guard we created will fire, but it always returns `true` from the `canActivate()` function, so we won't see any change in behavior. Try creating and querying cats to see this for yourself. Don't worry, we'll eventually tie these pieces together so you can see the guard in action.
 
 #### Reflection
 
-When you get to the [Reflection](https://docs.nestjs.com/guards#reflection) section of the docs, read through until you understand the concept of creating a custom roles decorator. Then:
+When you get to the [Reflection](https://docs.nestjs.com/guards#reflection) section of the docs, read through until you understand the concept of creating a custom roles decorator.
 
-1. Create `roles.decorator.ts` in `src/common/decorators` (by now, you know that you'll first create a `decorators` folder in `src/common`), and add the code as shown in the docs.
-2. Follow the instructions to update ``RolesGuard`in`src/common/guards/role.guard.ts` in the [Putting it all together](https://docs.nestjs.com/guards#putting-it-all-together) section of the docs.
+Then, create `roles.decorator.ts` in `src/common/decorators` (by now, you know that you'll first create a `decorators` folder in `src/common`), and add the code as shown in the docs.
+
+#### Putting it all together
+
+Follow the instructions to update `RolesGuard` in `src/common/guards/role.guard.ts` in the [Putting it all together](https://docs.nestjs.com/guards#putting-it-all-together) section of the docs.
+
+Finally, import the `Roles` custom decorator and apply the `admin` role to the `POST /cats` endpoint as shown at the end of [the Reflection section](https://docs.nestjs.com/guards#reflection). Your `POST /cats` route handler should now look like this:
+
+```typescript
+  @Post()
+  @Roles('admin')
+  @UseGuards(RolesGuard)
+  @UsePipes(new ValidationPipe({ transform: true }))
+  async create(@Body() createCatDto: CreateCatDto) {
+    this.catsService.create(createCatDto);
+  }
+```
 
 #### Upon completion
 
@@ -67,4 +97,4 @@ For now, you may want to comment out the `@UseGuards(RolesGuard)` decorator so i
 
 #### What's next
 
-Next up is the [Interceptors]() chapter.
+Next up is the [Interceptors](interceptors) chapter.
